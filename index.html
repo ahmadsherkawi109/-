@@ -1,0 +1,50 @@
+<section class="battle-simulator" style="border: 3px solid #d4af37; padding: 20px; background: #1a1a1a; color: white; margin-top: 50px;">
+    <h2 style="color: #d4af37; text-align: center;">⚔️ محاكي المعارك الملكي</h2>
+    
+    <div style="display: flex; justify-content: space-around; text-align: center;">
+        <div style="border: 1px solid gold; padding: 15px; width: 40%;">
+            <h3 style="color: #d4af37;">جيش أفريقستان</h3>
+            <input type="number" id="myArmy" placeholder="عدد الجنود" style="width: 80%; margin-bottom: 10px;">
+            <select id="myWeapon" style="width: 85%;">
+                <option value="1">مشاة خفيفة</option>
+                <option value="2">مدرعات ملكية</option>
+                <option value="3">قوة النخبة</option>
+            </select>
+        </div>
+
+        <div style="align-self: center; font-size: 2rem;">VS</div>
+
+        <div style="border: 1px solid red; padding: 15px; width: 40%;">
+            <h3 style="color: #ff4d4d;">قوات العدو</h3>
+            <input type="number" id="enemyArmy" placeholder="عدد الجنود" style="width: 80%; margin-bottom: 10px;">
+            <select id="enemyWeapon" style="width: 85%;">
+                <option value="1">مشاة</option>
+                <option value="2">آليات</option>
+            </select>
+        </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 20px;">
+        <button onclick="calculateBattle()" style="background: #d4af37; padding: 10px 30px; cursor: pointer; font-weight: bold;">تحليل المعركة</button>
+        <p id="battleResult" style="font-size: 1.5rem; margin-top: 20px; color: #d4af37;"></p>
+    </div>
+</section>
+
+<script>
+function calculateBattle() {
+    let myPower = document.getElementById('myArmy').value * document.getElementById('myWeapon').value;
+    let enemyPower = document.getElementById('enemyArmy').value * document.getElementById('enemyWeapon').value;
+    let resultDisplay = document.getElementById('battleResult');
+
+    if (myPower > enemyPower) {
+        resultDisplay.innerHTML = "🏁 النتيجة المتوقعة: نصر ساحق للمملكة!";
+        resultDisplay.style.color = "#d4af37";
+    } else if (myPower < enemyPower) {
+        resultDisplay.innerHTML = "⚠️ تحذير: القوات غير كافية، تراجع أو اطلب تعزيزات!";
+        resultDisplay.style.color = "#ff4d4d";
+    } else {
+        resultDisplay.innerHTML = "⚖️ المعركة متكافئة، النصر يعتمد على التكتيك!";
+        resultDisplay.style.color = "white";
+    }
+}
+</script>
